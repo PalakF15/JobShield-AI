@@ -1,0 +1,1711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOBSHIELD AI | Verify Before You Apply</title>
+
+<style>
+:root {
+  --bg: #080d18;
+  --surface: #101827;
+  --surface2: #172235;
+  --text: #f1f5fb;
+  --muted: #9ba9bc;
+  --border: #26344a;
+  --primary: #6c8cff;
+  --primary2: #4569ef;
+  --accent: #36d6ad;
+  --danger: #ff647c;
+  --warning: #ffbd59;
+  --shadow: 0 15px 45px rgba(0,0,0,.22);
+}
+
+body.light {
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --surface2: #edf2fa;
+  --text: #18243a;
+  --muted: #65738a;
+  --border: #dce4f0;
+  --primary: #4569ef;
+  --primary2: #3455d4;
+  --accent: #079b78;
+  --danger: #e34c67;
+  --warning: #d58a16;
+  --shadow: 0 12px 35px rgba(35,55,90,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .3s, color .3s;
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1160px, 91%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--primary); }
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--primary); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-btn, .menu-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 13px;
+  font-size: 17px;
+}
+
+.menu-btn { display: none; }
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: white;
+  font-weight: 650;
+  font-size: 13px;
+  transition: .25s;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(80,110,240,.25);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btn-small { padding: 10px 15px; }
+
+.hero {
+  padding: 100px 0 90px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: var(--primary);
+  opacity: .10;
+  filter: blur(120px);
+  border-radius: 50%;
+  top: 0;
+  right: 5%;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 23px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 5vw, 65px);
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+  margin-bottom: 22px;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #7695ff, #43d9b3);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 530px;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.hero-visual {
+  min-height: 390px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shield {
+  width: 235px;
+  height: 270px;
+  background: linear-gradient(145deg, #293e76, #121e39);
+  clip-path: polygon(50% 0, 95% 17%, 88% 70%, 50% 100%, 12% 70%, 5% 17%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 35px rgba(88,120,255,.35));
+}
+
+.shield-inner {
+  width: 185px;
+  height: 215px;
+  clip-path: polygon(50% 0, 95% 17%, 88% 70%, 50% 100%, 12% 70%, 5% 17%);
+  background: linear-gradient(145deg, #476de0, #172b57);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+}
+
+.floating-card {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 15px 18px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.card-one { top: 35px; right: 0; }
+.card-two { bottom: 30px; left: 0; }
+
+.floating-card strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.floating-card small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.status-dot {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 6px;
+}
+
+section { scroll-margin-top: 90px; }
+.section { padding: 80px 0; }
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  letter-spacing: -1px;
+  margin-bottom: 13px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 26px;
+  border-radius: 17px;
+  transition: .25s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.workspace {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 22px;
+}
+
+.side-panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  height: fit-content;
+}
+
+.side-panel h3 {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 5px 10px 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.side-link {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  padding: 13px 12px;
+  border-radius: 9px;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.side-link:hover,
+.side-link.active {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.workspace-content { min-width: 0; }
+
+.workspace-tab { display: none; }
+.workspace-tab.active { display: block; }
+
+.panel-heading { margin-bottom: 22px; }
+
+.panel-heading h2 {
+  font-size: 24px;
+  margin-bottom: 7px;
+}
+
+.panel-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  transition: .2s;
+}
+
+.stat-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.stat-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stat-card h3 {
+  font-size: 28px;
+  margin-top: 10px;
+}
+
+.stat-icon { font-size: 19px; }
+
+.dashboard-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: 14px;
+  margin-bottom: 17px;
+}
+
+.dashboard-card h3 {
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.activity-row:last-child { border-bottom: none; }
+
+.activity-row small { color: var(--muted); }
+
+.pill {
+  border-radius: 30px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pill.safe {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.pill.danger {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.pill.warning {
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+}
+
+#recentActivity { list-style: none; }
+
+#recentActivity li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+#recentActivity li:last-child { border-bottom: none; }
+#recentActivity small { color: var(--muted); }
+
+.form-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 16px;
+}
+
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 9px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  outline: none;
+  font-size: 13px;
+}
+
+.form-control:focus { border-color: var(--primary); }
+
+textarea.form-control {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.form-help {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 7px;
+  line-height: 1.5;
+}
+
+.result-box {
+  display: none;
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 14px;
+}
+
+.result-box.show { display: block; }
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.result-score {
+  font-size: 34px;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.result-box p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.result-list {
+  margin: 17px 0;
+  padding-left: 19px;
+}
+
+.result-list li {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.result-disclaimer {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 14px;
+  font-size: 11px !important;
+}
+
+.upload-area {
+  display: block;
+  border: 2px dashed var(--border);
+  border-radius: 15px;
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--surface);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.upload-area:hover { border-color: var(--primary); }
+
+.upload-icon {
+  font-size: 40px;
+  margin-bottom: 14px;
+}
+
+.upload-area h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.upload-area p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#documentInput { display: none; }
+
+.file-name {
+  margin-top: 15px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.safety-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.safety-card {
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.safety-card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.safety-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.about-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 35px;
+  text-align: center;
+  max-width: 800px;
+  margin: auto;
+}
+
+.about-box p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 15px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+@media(max-width: 900px) {
+  .nav-links { gap: 13px; }
+  .nav-links a { font-size: 11px; }
+  .hero-grid { gap: 20px; }
+  .workspace-grid { grid-template-columns: 180px 1fr; }
+}
+
+@media(max-width: 700px) {
+  .navbar { height: 68px; }
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    padding: 18px 5%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links.open { display: flex; }
+  .hero { padding: 65px 0; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 320px; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .workspace-grid { grid-template-columns: 1fr; }
+
+  .side-panel {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+    padding: 10px;
+  }
+
+  .side-panel h3 { display: none; }
+
+  .side-link {
+    white-space: nowrap;
+    width: auto;
+    margin: 0;
+  }
+
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width: 480px) {
+  .features-grid,
+  .safety-grid { grid-template-columns: 1fr; }
+
+  .stats-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 42px; }
+  .section { padding: 60px 0; }
+  .section-heading h2 { font-size: 27px; }
+  .about-box { padding: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">
+      jobshield<span>.ai</span>
+      <small>SMART CAREER PROTECTION</small>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#features">Features</a>
+      <a href="#workspace">Dashboard</a>
+      <a href="#safety">Safety Guide</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeToggle" title="Switch theme">☀️</button>
+      <a href="#workspace" class="btn btn-small">Get Started ↗</a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">✦ AI-POWERED CAREER PROTECTION</div>
+
+      <h1>
+        Make your next move a
+        <span class="gradient-text">safe one.</span>
+      </h1>
+
+      <p>
+        Fake job offers and fraudulent internships can put your
+        personal information and career at risk. JOBSHIELD AI
+        helps you examine suspicious opportunities before you apply.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#workspace" class="btn">Verify an Opportunity →</a>
+        <a href="#features" class="btn btn-outline">Explore Features</a>
+      </div>
+
+      <div class="hero-note">
+        ✓ Designed for students &nbsp; ✓ Job and internship checks
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-card card-one">
+        <strong><span class="status-dot"></span> Security active</strong>
+        <small>Career safety assistant</small>
+      </div>
+
+      <div class="shield">
+        <div class="shield-inner">🛡️</div>
+      </div>
+
+      <div class="floating-card card-two">
+        <strong>Smart verification</strong>
+        <small>Check before you trust</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">WHAT WE OFFER</div>
+      <h2>One platform. <span class="gradient-text">Safer opportunities.</span></h2>
+      <p>
+        Useful tools to help students and job seekers identify
+        suspicious recruitment activity.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Job Verification</h3>
+        <p>Examine job and internship descriptions for suspicious claims, requests and warning signs.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Document Scanner</h3>
+        <p>Select a recruitment document for a future document-analysis integration.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Risk Insights</h3>
+        <p>Understand possible warning signs and see a clear explanation of the results.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🏢</div>
+        <h3>Company Checks</h3>
+        <p>Learn what to verify about a company before sharing information or accepting an offer.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>Safety Guidance</h3>
+        <p>Learn how to protect your personal details and avoid common recruitment scams.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Clear Reports</h3>
+        <p>Get an understandable summary of the checks performed and their limitations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSPACE -->
+
+<section class="section workspace" id="workspace">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">YOUR WORKSPACE</div>
+      <h2>Career Safety <span class="gradient-text">Dashboard</span></h2>
+      <p>Explore the verification tools and review your activity.</p>
+    </div>
+
+    <div class="workspace-grid">
+
+      <aside class="side-panel">
+        <h3>Workspace</h3>
+        <button class="side-link active" data-tab="dashboard">▦ Dashboard</button>
+        <button class="side-link" data-tab="verify">⌕ Verify a Job</button>
+        <button class="side-link" data-tab="scanner">▤ Document Scanner</button>
+      </aside>
+
+      <div class="workspace-content">
+
+        <!-- DASHBOARD -->
+
+        <div class="workspace-tab active" id="dashboard">
+
+          <div class="panel-heading">
+            <h2>Welcome to JOBSHIELD</h2>
+            <p>Your career safety overview. Your counters update as you use the tools.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon">🔍</span>
+              <h3 id="jobsChecked">0</h3>
+              <small>Jobs Checked</small>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">⚠️</span>
+              <h3 id="highRiskFound">0</h3>
+              <small>High-Risk Offers Found</small>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">📄</span>
+              <h3 id="documentsSubmitted">0</h3>
+              <small>Documents Submitted</small>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Quick Actions</h3>
+
+            <div class="activity-row">
+              <div>
+                <strong>Verify a job offer</strong><br>
+                <small>Check a job or internship description</small>
+              </div>
+              <button class="btn btn-small" onclick="showTab('verify')">Open →</button>
+            </div>
+
+            <div class="activity-row">
+              <div>
+                <strong>Document scanner</strong><br>
+                <small>Select a recruitment document</small>
+              </div>
+              <button class="btn btn-small" onclick="showTab('scanner')">Open →</button>
+            </div>
+
+            <div class="activity-row">
+              <div>
+                <strong>Safety guide</strong><br>
+                <small>Learn about common recruitment scams</small>
+              </div>
+              <a href="#safety" class="btn btn-small">Explore →</a>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Recent Activity</h3>
+            <ul id="recentActivity">
+              <li>
+                <span>Welcome to JOBSHIELD AI</span>
+                <small>Get started</small>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- VERIFY JOB -->
+
+        <div class="workspace-tab" id="verify">
+
+          <div class="panel-heading">
+            <h2>Verify an Opportunity</h2>
+            <p>Enter the details of a job or internship you want to examine.</p>
+          </div>
+
+          <div class="form-card">
+
+            <form id="verifyForm">
+
+              <div class="form-group">
+                <label>Company Name</label>
+                <input class="form-control" id="company"
+                  placeholder="Enter company name" required>
+              </div>
+
+              <div class="form-group">
+                <label>Job / Internship Title</label>
+                <input class="form-control" id="jobTitle"
+                  placeholder="e.g. Software Development Intern" required>
+              </div>
+
+              <!-- NEW EMAIL FIELD -->
+
+              <div class="form-group">
+                <label>Recruiter's / Sender's Email ID (optional)</label>
+                <input
+                  class="form-control"
+                  id="senderEmail"
+                  type="email"
+                  placeholder="e.g. recruiter@company.com"
+                  autocomplete="email">
+                <div class="form-help">
+                  Enter the email address from which you received the job or internship offer.
+                  We will check its format, email provider and domain for possible warning signs.
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Recruitment Website / Link (optional)</label>
+                <input class="form-control" id="jobLink"
+                  type="text" placeholder="Paste the job link">
+              </div>
+
+              <div class="form-group">
+                <label>Job Description / Offer Details</label>
+                <textarea class="form-control" id="jobDescription"
+                  placeholder="Paste the job description, salary details, application process or message..." required></textarea>
+                <div class="form-help">
+                  Do not enter passwords, bank details, OTPs or other private information.
+                </div>
+              </div>
+
+              <button class="btn" type="submit">Analyze Opportunity →</button>
+
+            </form>
+
+            <div class="result-box" id="resultBox">
+
+              <div class="result-header">
+                <h3>Analysis Report</h3>
+                <span class="pill warning" id="resultStatus">DEMO RESULT</span>
+              </div>
+
+              <div class="result-score" id="resultScore">--</div>
+              <p id="resultSummary"></p>
+
+              <ul class="result-list" id="resultReasons"></ul>
+
+              <p class="result-disclaimer">
+                <strong>Important:</strong> This is a basic demonstration
+                using text-pattern and email-domain checks. It is not a trained AI model.
+                It does not verify company registration, website ownership,
+                sender identity, SPF, DKIM, DMARC or actual email delivery.
+                A low score does not prove that an opportunity is safe.
+                Free email providers can also be used legitimately by recruiters.
+                Always independently verify the employer.
+              </p>
+
+              <br>
+
+              <button class="btn btn-outline btn-small" id="downloadReport">
+                Download Report ↓
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- DOCUMENT SCANNER -->
+
+        <div class="workspace-tab" id="scanner">
+
+          <div class="panel-heading">
+            <h2>Document Scanner</h2>
+            <p>Select a job offer letter or recruitment document.</p>
+          </div>
+
+          <div class="form-card">
+
+            <label class="upload-area" for="documentInput">
+              <div class="upload-icon">📂</div>
+              <h3>Choose your document</h3>
+              <p>Click here to select a PDF, JPG or PNG file</p>
+              <div class="file-name" id="fileName">No file selected</div>
+            </label>
+
+            <input type="file" id="documentInput"
+              accept=".pdf,.jpg,.jpeg,.png">
+
+            <br><br>
+
+            <button class="btn" id="scanButton" type="button">
+              Submit Document
+            </button>
+
+            <div class="result-box" id="scanResult">
+              <h3>Document submitted</h3>
+              <br>
+              <p id="scanMessage"></p>
+              <p class="result-disclaimer">
+                The current frontend only selects and records the file submission.
+                Actual document reading, OCR and AI-based document analysis
+                require a backend integration and are not connected yet.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY GUIDE -->
+
+<section class="section" id="safety">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">STAY INFORMED</div>
+      <h2>Know the <span class="gradient-text">Warning Signs</span></h2>
+      <p>Some common signs that deserve extra attention during recruitment.</p>
+    </div>
+
+    <div class="safety-grid">
+
+      <div class="safety-card">
+        <h3>💸 Unexpected Payment Requests</h3>
+        <p>Be cautious if someone demands money for an interview, job confirmation, training or guaranteed placement.</p>
+      </div>
+
+      <div class="safety-card">
+        <h3>🔐 Requests for Sensitive Information</h3>
+        <p>Never share passwords, OTPs, banking PINs or account access details with recruiters.</p>
+      </div>
+
+      <div class="safety-card">
+        <h3>📧 Unofficial Communication</h3>
+        <p>Check whether the recruiter uses an official company email and whether the opportunity appears on the company's careers page.</p>
+      </div>
+
+      <div class="safety-card">
+        <h3>⚠️ Unrealistic Promises</h3>
+        <p>Be careful with unusually high salaries, guaranteed selection and offers that create pressure to act immediately.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">ABOUT THE PLATFORM</div>
+      <h2>Why <span class="gradient-text">JOBSHIELD AI?</span></h2>
+    </div>
+
+    <div class="about-box">
+      <div style="font-size:45px">🛡️</div>
+      <h2>Verify Before You Apply. Stay Safe.</h2>
+      <p>
+        JOBSHIELD AI is a career-safety concept designed to help
+        students, fresh graduates and internship seekers become
+        more aware of fraudulent recruitment practices.
+        The platform aims to make job verification easier through
+        technology, clear explanations and practical safety guidance.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo">jobshield<span>.ai</span></div>
+    <br>
+    Verify Before You Apply. Stay Safe.
+    <br><br>
+    © 2026 JOBSHIELD AI. All rights reserved.
+  </div>
+</footer>
+
+<script>
+
+/* DARK / LIGHT THEME */
+
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+
+  document.body.classList.toggle("light");
+
+  const isLight = document.body.classList.contains("light");
+
+  themeToggle.textContent = isLight ? "🌙" : "☀️";
+
+  localStorage.setItem("jobshield-theme", isLight ? "light" : "dark");
+
+});
+
+const savedTheme = localStorage.getItem("jobshield-theme");
+
+if (savedTheme === "light") {
+  document.body.classList.add("light");
+  themeToggle.textContent = "🌙";
+}
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+/* WORKSPACE TABS */
+
+function showTab(tabName) {
+
+  document.querySelectorAll(".workspace-tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  document.querySelectorAll(".side-link").forEach(link => {
+    link.classList.remove("active");
+  });
+
+  document.getElementById(tabName).classList.add("active");
+
+  const activeLink = document.querySelector(
+    `.side-link[data-tab="${tabName}"]`
+  );
+
+  if (activeLink) {
+    activeLink.classList.add("active");
+  }
+}
+
+document.querySelectorAll(".side-link").forEach(button => {
+  button.addEventListener("click", () => {
+    showTab(button.dataset.tab);
+  });
+});
+
+/* DASHBOARD COUNTERS */
+
+let jobsCount = 0;
+let highRiskCount = 0;
+let documentsCount = 0;
+
+function updateDashboard() {
+
+  document.getElementById("jobsChecked").textContent = jobsCount;
+  document.getElementById("highRiskFound").textContent = highRiskCount;
+  document.getElementById("documentsSubmitted").textContent = documentsCount;
+
+}
+
+/* RECENT ACTIVITY */
+
+function addActivity(message, label) {
+
+  const list = document.getElementById("recentActivity");
+
+  const item = document.createElement("li");
+
+  const title = document.createElement("span");
+  title.textContent = message;
+
+  const status = document.createElement("small");
+  status.textContent = label;
+
+  item.appendChild(title);
+  item.appendChild(status);
+
+  list.prepend(item);
+
+  while (list.children.length > 5) {
+    list.removeChild(list.lastElementChild);
+  }
+
+}
+
+/* EMAIL ANALYSIS */
+
+const freeEmailProviders = [
+  "gmail.com",
+  "yahoo.com",
+  "yahoo.co.in",
+  "outlook.com",
+  "hotmail.com",
+  "live.com",
+  "icloud.com",
+  "aol.com",
+  "proton.me",
+  "protonmail.com",
+  "rediffmail.com",
+  "mail.com"
+];
+
+const disposableEmailDomains = [
+  "tempmail.com",
+  "temp-mail.org",
+  "guerrillamail.com",
+  "10minutemail.com",
+  "mailinator.com",
+  "yopmail.com",
+  "getnada.com",
+  "throwawaymail.com"
+];
+
+function analyzeEmail(email, company) {
+
+  const findings = [];
+
+  if (!email) {
+    return {
+      findings: [],
+      domain: "Not provided",
+      provider: "Not checked"
+    };
+  }
+
+  const parts = email.toLowerCase().trim().split("@");
+
+  if (parts.length !== 2) {
+    return {
+      findings: ["The email address format appears invalid."],
+      domain: "Invalid",
+      provider: "Invalid"
+    };
+  }
+
+  const domain = parts[1];
+  const domainParts = domain.split(".");
+  const provider = freeEmailProviders.includes(domain)
+    ? "Free email provider"
+    : "Custom domain";
+
+  /* CHECK DISPOSABLE EMAIL PROVIDERS */
+
+  if (disposableEmailDomains.includes(domain)) {
+
+    findings.push(
+      "The sender uses a known temporary or disposable email domain. Verify the sender independently."
+    );
+
+  }
+
+  /* CHECK FREE EMAIL PROVIDERS */
+
+  else if (freeEmailProviders.includes(domain)) {
+
+    findings.push(
+      "The sender uses a free email provider (" + domain +
+      "). This is not automatically fraudulent, but independently confirm that the sender represents the stated company."
+    );
+
+  }
+
+  /* CHECK COMPANY AND EMAIL DOMAIN */
+
+  if (!freeEmailProviders.includes(domain)) {
+
+    const companyWords = company.toLowerCase()
+      .replace(/[^a-z0-9 ]/g, " ")
+      .split(/\s+/)
+      .filter(word => word.length >= 4);
+
+    const domainName = domainParts[0];
+
+    const matchingCompanyName = companyWords.some(word =>
+      domainName.includes(word) || word.includes(domainName)
+    );
+
+    if (companyWords.length > 0 && !matchingCompanyName) {
+
+      findings.push(
+        "The email domain does not clearly match the company name. Some genuine companies use different domain names, so verify the official company email address."
+      );
+
+    }
+
+  }
+
+  /* CHECK UNUSUAL DOMAIN FORMAT */
+
+  if (
+    domain.startsWith("-") ||
+    domain.endsWith("-") ||
+    domain.includes("..") ||
+    domainParts.length < 2 ||
+    domainParts.some(part => !part || part.startsWith("-") || part.endsWith("-"))
+  ) {
+
+    findings.push(
+      "The email domain has an unusual format and should be checked carefully."
+    );
+
+  }
+
+  if (domain.startsWith("xn--") || domain.includes(".xn--")) {
+
+    findings.push(
+      "The email domain uses an encoded international domain name. Check carefully for possible lookalike characters."
+    );
+
+  }
+
+  return {
+    findings,
+    domain,
+    provider
+  };
+
+}
+
+/* BASIC DEMO JOB TEXT CHECKER */
+
+let latestReport = "";
+
+document.getElementById("verifyForm").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const company = document.getElementById("company").value.trim();
+  const jobTitle = document.getElementById("jobTitle").value.trim();
+  const senderEmail = document.getElementById("senderEmail").value.trim();
+  const jobLink = document.getElementById("jobLink").value.trim();
+  const description = document.getElementById("jobDescription").value.trim();
+
+  const text = (
+    company + " " +
+    jobTitle + " " +
+    jobLink + " " +
+    description
+  ).toLowerCase();
+
+  const warningPatterns = [
+    {
+      words: ["registration fee", "pay registration", "processing fee"],
+      reason: "The description mentions a registration or processing payment."
+    },
+    {
+      words: ["guaranteed job", "100% guaranteed selection"],
+      reason: "A guaranteed selection claim deserves independent verification."
+    },
+    {
+      words: ["pay immediately", "urgent payment", "limited time offer"],
+      reason: "The message uses urgency or pressure around payment."
+    },
+    {
+      words: ["send otp", "share otp", "password"],
+      reason: "The description appears to request sensitive account information."
+    },
+    {
+      words: ["no interview required", "direct selection"],
+      reason: "The recruitment process may need additional verification."
+    },
+    {
+      words: ["pay to get job", "security deposit"],
+      reason: "The description mentions a payment or deposit to obtain a job."
+    }
+  ];
+
+  let findings = [];
+
+  warningPatterns.forEach(pattern => {
+
+    if (pattern.words.some(word => text.includes(word))) {
+      findings.push(pattern.reason);
+    }
+
+  });
+
+  /* NEW EMAIL CHECK */
+
+  const emailAnalysis = analyzeEmail(senderEmail, company);
+
+  emailAnalysis.findings.forEach(reason => {
+    findings.push("EMAIL CHECK: " + reason);
+  });
+
+  let riskScore = Math.min(findings.length * 20, 100);
+
+  let status;
+  let summary;
+  let statusClass;
+
+  if (riskScore >= 60) {
+
+    status = "HIGH CAUTION";
+
+    summary = "Several warning patterns were detected. Do not proceed without independently verifying the employer and the opportunity.";
+
+    statusClass = "danger";
+
+  } else if (riskScore >= 20) {
+
+    status = "REVIEW CAREFULLY";
+
+    summary = "Some warning patterns were detected. Check the company, sender email and recruitment process carefully.";
+
+    statusClass = "warning";
+
+  } else {
+
+    status = "FEW PATTERNS FOUND";
+
+    summary = "This basic check did not detect the selected warning patterns. This does not establish that the opportunity is genuine or safe.";
+
+    statusClass = "safe";
+
+  }
+
+  if (findings.length === 0) {
+
+    findings.push(
+      "No matching warning patterns were detected by this basic demonstration."
+    );
+
+  }
+
+  /* UPDATE JOB COUNTERS */
+
+  jobsCount++;
+
+  if (riskScore >= 60) {
+    highRiskCount++;
+  }
+
+  updateDashboard();
+
+  /* ADD RECENT ACTIVITY */
+
+  addActivity(
+    company + " - " + jobTitle,
+    status
+  );
+
+  /* DISPLAY RESULT */
+
+  document.getElementById("resultStatus").textContent = status;
+
+  document.getElementById("resultStatus").className = "pill " + statusClass;
+
+  document.getElementById("resultScore").textContent =
+    riskScore + "/100";
+
+  document.getElementById("resultSummary").textContent = summary;
+
+  const reasonsList = document.getElementById("resultReasons");
+
+  reasonsList.innerHTML = "";
+
+  findings.forEach(reason => {
+
+    const li = document.createElement("li");
+    li.textContent = reason;
+    reasonsList.appendChild(li);
+
+  });
+
+  /* CREATE REPORT */
+
+  latestReport =
+`JOBSHIELD AI - DEMONSTRATION REPORT
+
+Company: ${company}
+Opportunity: ${jobTitle}
+Sender Email: ${senderEmail || "Not provided"}
+Email Domain: ${emailAnalysis.domain}
+Email Provider Type: ${emailAnalysis.provider}
+Link: ${jobLink || "Not provided"}
+
+Demo pattern score: ${riskScore}/100
+Result: ${status}
+
+Summary:
+${summary}
+
+Findings:
+${findings.map(item => "- " + item).join("\n")}
+
+EMAIL VERIFICATION LIMITATIONS:
+The email check uses basic frontend rules.
+It does not verify domain ownership, email existence,
+sender identity, SPF, DKIM, DMARC or email headers.
+A free email address is not automatically fraudulent.
+
+IMPORTANT:
+This is a basic text-pattern and email-domain demonstration,
+not a trained AI model.
+It does not verify company identity, registration, website ownership
+or whether the opportunity is genuine.
+Independently verify all offers.`;
+
+  document.getElementById("resultBox").classList.add("show");
+
+  document.getElementById("resultBox").scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+
+});
+
+/* DOWNLOAD REPORT */
+
+document.getElementById("downloadReport").addEventListener("click", function() {
+
+  if (!latestReport) return;
+
+  const blob = new Blob([latestReport], {
+    type: "text/plain"
+  });
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "JOBSHIELD_AI_Report.txt";
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+});
+
+/* DOCUMENT UPLOAD */
+
+const documentInput = document.getElementById("documentInput");
+
+const fileName = document.getElementById("fileName");
+
+documentInput.addEventListener("change", function() {
+
+  const file = this.files[0];
+
+  if (!file) {
+    fileName.textContent = "No file selected";
+    return;
+  }
+
+  const allowedTypes = [
+    "application/pdf",
+    "image/jpeg",
+    "image/png"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+
+    alert("Please select a PDF, JPG or PNG file.");
+
+    this.value = "";
+    fileName.textContent = "No file selected";
+
+    return;
+
+  }
+
+  const maxSize = 10 * 1024 * 1024;
+
+  if (file.size > maxSize) {
+
+    alert("File size must be below 10 MB.");
+
+    this.value = "";
+    fileName.textContent = "No file selected";
+
+    return;
+
+  }
+
+  fileName.textContent = "✓ " + file.name;
+
+});
+
+/* DOCUMENT SUBMISSION */
+
+document.getElementById("scanButton").addEventListener("click", function() {
+
+  const file = documentInput.files[0];
+
+  if (!file) {
+    alert("Please select a document first.");
+    return;
+  }
+
+  documentsCount++;
+
+  updateDashboard();
+
+  addActivity(
+    "Document submitted: " + file.name,
+    "SUBMITTED"
+  );
+
+  document.getElementById("scanMessage").textContent =
+    "Your file, " + file.name +
+    ", has been submitted in this frontend demo. Actual document reading, OCR and AI analysis are not connected yet.";
+
+  document.getElementById("scanResult").classList.add("show");
+
+});
+
+</script>
+
+</body>
+</html>
