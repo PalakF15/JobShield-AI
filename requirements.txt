@@ -1,0 +1,9 @@
+
+Flask
+Flask-SQLAlchemy
+Flask-CORS
+python-dotenv
+Werkzeug
+requests
+scikit-learn
+joblib
